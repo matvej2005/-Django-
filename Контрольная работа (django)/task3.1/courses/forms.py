@@ -1,5 +1,5 @@
 from django import forms
-from .models import Course, Review
+from .models import Course
 
 class CourseForm(forms.ModelForm):
     class Meta:
@@ -8,8 +8,3 @@ class CourseForm(forms.ModelForm):
         widgets = {
             'description': forms.Textarea(attrs={'rows': 4}),
         }
-
-class ReviewForm(forms.ModelForm):
-    class Meta:
-        model = Review
-        fields = ['author_name', 'rating', 'text']
