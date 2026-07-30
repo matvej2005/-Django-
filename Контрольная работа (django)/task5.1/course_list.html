@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог курсов</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .actions { margin-bottom: 20px; }
+        .search-box { margin-bottom: 20px; padding: 8px; width: 300px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .no-courses { display: none; color: #666; font-style: italic; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Заголовок -->
+    <h1>Каталог курсов</h1>
+
+    <!-- Ссылка на добавление курса -->
+    <div class="actions">
+        <a href="/courses/add/" class="btn-add">Добавить курс</a>
+    </div>
+
+    <!-- Поле поиска для jQuery (Часть 5.4) -->
+    <input type="text" id="courseSearch" class="search-box" placeholder="Поиск по названию...">
+
+    <!-- Таблица курсов -->
+    <table id="coursesTable">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Преподаватель</th>
+                <th>Цена</th>
+                <th>Длительность</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Пример строки курса с атрибутами фильтрации -->
+            <tr class="course-row" data-title="Курс по JavaScript" data-price="15000">
+                <td><a href="/courses/1/detail/">Курс по JavaScript</a></td>
+                <td>Иван Иванов</td>
+                <td>15 000 руб.</td>
+                <td>2 месяца</td>
+            </tr>
+            <tr class="course-row" data-title="Веб-дизайн в Figma" data-price="12000">
+                <td><a href="/courses/2/detail/">Веб-дизайн в Figma</a></td>
+                <td>Анна Петрова</td>
+                <td>12 000 руб.</td>
+                <td>1 месяц</td>
+            </tr>
+            <tr class="course-row" data-title="Основы Python" data-price="18000">
+                <td><a href="/courses/3/detail/">Основы Python</a></td>
+                <td>Сергей Сидоров</td>
+                <td>18 000 руб.</td>
+                <td>3 месяца</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Сообщение об отсутствии курсов -->
+    <div id="emptyMessage" class="no-courses">Курсов пока нет</div>
+
+    <!-- Подключение jQuery для последующей реализации фильтрации -->
+    <script src="https://jquery.com"></script>
+    <script>
+        // Здесь будет ваш код jQuery (Часть 5.4) для фильтрации по data-title или data-price
+    </script>
+</body>
+</html>
+

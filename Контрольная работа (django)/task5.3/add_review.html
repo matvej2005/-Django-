@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить отзыв</title>
+</head>
+<body>
+    <!-- Четкое указание, к какому курсу относится отзыв -->
+    <h1>Добавить отзыв к курсу: "{{ course.title }}"</h1>
+
+    <!-- Форма отправляет данные методом POST -->
+    <form method="POST" action="{% url 'add_review' course.id %}">
+        <!-- Обязательная защита от CSRF -->
+        {% csrf_token %}
+
+        <!-- Отображение полей формы (текст, оценка) -->
+        {{ form.as_p }}
+
+        <!-- Кнопка отправки формы -->
+        <button type="submit">Оставить отзыв</button>
+    </form>
+
+    <p><a href="{% url 'course_detail' course.id %}">Назад к курсу</a></p>
+</body>
+</html>
+

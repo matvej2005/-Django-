@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список курсов</title>
+    
+    <!-- 5.4.2. Подключение jQuery через CDN -->
+    <script src="https://jquery.com"></script>
+
+    <!-- 5.4.1. CSS Стили -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+        /* Оформление навигации и панели управления */
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .search-input {
+            padding: 8px 12px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .filter-btn {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .filter-btn:hover {
+            background-color: #0056b3;
+        }
+        .filter-btn.active {
+            background-color: #28a745;
+        }
+        /* Оформление таблицы */
+        .courses-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .courses-table th, .courses-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .courses-table th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        .courses-table tbody tr {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .courses-table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+        .description-toggle {
+            color: #007bff;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .course-desc {
+            margin-top: 5px;
+            color: #666;
+        }
+        
+        /* КЛАССЫ ДЛЯ СКРИПТОВ (Требование 5.4.1) */
+        /* Класс для подсветки выбранной строки */
+        .selected-row {
+            background-color: #d4edda !important;
+            font-weight: bold;
+        }
+        /* Класс для скрытых элементов */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Доступные курсы</h1>
+
+    <!-- Панель управления (Поиск и Фильтр) -->
+    <div class="controls">
+        <input type="text" id="live-search" class="search-input" placeholder="Поиск курса по названию...">
+        <button id="filter-expensive" class="filter-btn">Дорогие курсы (>5000 ₽)</button>
+    </div>
+
+    <!-- Таблица курсов -->
+    <table class="courses-table">
+        <thead>
+            <tr>
+                <th>Название курса</th>
+                <th>Стоимость</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody id="courses-list">
+            <!-- Атрибут data-price используется для точной фильтрации по цене -->
+            <tr class="course-row" data-price="6000">
+                <td class="course-name">
+                    <div class="title">Веб-разработка на Python</div>
+                    <div class="course-desc hidden">Глубокое изучение Django, FastAPI и баз данных PostgreSQL.</div>
+                </td>
+                <td class="course-price">6 000 ₽</td>
+                <td><span class="description-toggle">Подробнее</span></td>
+            </tr>
+            <tr class="course-row" data-price="4500">
+                <td class="course-name">
+                    <div class="title">Основы JavaScript и jQuery</div>
+                    <div class="course-desc hidden">Создание интерактивных интерфейсов и работа с DOM деревом.</div>
+                </td>
+                <td class="course-price">4 500 ₽</td>
+                <td><span class="description-toggle">Подробнее</span></td>
+            </tr>
+            <tr class="course-row" data-price="12000">
+                <td class="course-name">
+                    <div class="title">Data Science и Машинное обучение</div>
+                    <div class="course-desc hidden">Работа с библиотеками Pandas, NumPy, Scikit-Learn и нейросетями.</div>
+                </td>
+                <td class="course-price">12 000 ₽</td>
+                <td><span class="description-toggle">Подробнее</span></td>
+            </tr>
+            <tr class="course-row" data-price="3000">
+                <td class="course-name">
+                    <div class="title">Дизайн интерфейсов (UI/UX)</div>
+                    <div class="course-desc hidden">Проектирование удобных интерфейсов, работа в Figma от А до Я.</div>
+                </td>
+                <td class="course-price">3 000 ₽</td>
+                <td><span class="description-toggle">Подробнее</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 5.4.3. Интерактив на jQuery -->
+    <script>
+        $(document).ready(function() {
+            let isExpensiveFilterActive = false;
+
+            // Общая функция для фильтрации (объединяет поиск и фильтр по цене)
+            function applyFilters() {
+                let searchQuery = $('#live-search').val().toLowerCase().trim();
+
+                $('.course-row').each(function() {
+                    let row = $(this);
+                    let courseName = row.find('.title').text().toLowerCase();
+                    let coursePrice = parseInt(row.data('price'));
+
+                    // Проверка условий поиска и цены
+                    let matchesSearch = courseName.indexOf(searchQuery) !== -1;
+                    let matchesPrice = !isExpensiveFilterActive || (coursePrice > 5000);
+
+                    // Если оба условия выполняются — показываем строку, иначе добавляем класс .hidden
+                    if (matchesSearch && matchesPrice) {
+                        row.removeClass('hidden');
+                    } else {
+                        row.addClass('hidden');
+                    }
+                });
+            }
+
+            // 1. Live-поиск по названию
+            $('#live-search').on('input', function() {
+                applyFilters();
+            });
+
+            // 2. Фильтр «дорогие курсы» (>5000 ₽)
+            $('#filter-expensive').on('click', function() {
+                isExpensiveFilterActive = !isExpensiveFilterActive;
+                
+                // Визуальное переключение состояния кнопки
+                $(this).toggleClass('active');
+                
+                applyFilters();
+            });
+
+            // 3. Скрыть / показать описание курса по клику на "Подробнее"
+            $('.description-toggle').on('click', function(e) {
+                e.stopPropagation(); // Предотвращаем клик по строке tr
+                let descBlock = $(this).closest('tr').find('.course-desc');
+                
+                // Переключаем класс .hidden
+                descBlock.toggleClass('hidden');
+                
+                // Меняем текст ссылки в зависимости от состояния
+                if (descBlock.hasClass('hidden')) {
+                    $(this).text('Подробнее');
+                } else {
+                    $(this).text('Скрыть');
+                }
+            });
+
+            // 4. Подсветка строки при клике
+            $('.course-row').on('click', function() {
+                // Снимаем подсветку со всех строк и добавляем только текущей
+                $('.course-row').removeClass('selected-row');
+                $(this).addClass('selected-row');
+            });
+        });
+    </script>
+</body>
+</html>
